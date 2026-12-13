@@ -84,49 +84,6 @@
 
 
                 <li class="submenu">
-                    <a href="javascript:void(0);"><img src="{{ asset('assets/img/icons/product.svg') }}"
-                            alt="img"><span>Danh mục Random</span><span class="menu-arrow"></span></a>
-                    <ul>
-                        <li><a href="{{ route('admin.random-categories.index') }}"
-                                class="{{ request()->routeIs('admin.random-categories.index') ? 'active' : '' }}">Danh
-                                sách danh mục random</a></li>
-                        <li><a href="{{ route('admin.random-categories.create') }}"
-                                class="{{ request()->routeIs('admin.random-categories.create') ? 'active' : '' }}">Thêm
-                                danh mục random</a></li>
-                    </ul>
-                </li>
-
-                <li class="submenu">
-                    <a href="javascript:void(0);"><img src="{{ asset('assets/img/icons/product.svg') }}"
-                            alt="img"><span>Tài khoản Random</span><span class="menu-arrow"></span></a>
-                    <ul>
-                        <li><a href="{{ route('admin.random-accounts.index') }}"
-                                class="{{ request()->routeIs('admin.random-accounts.index') ? 'active' : '' }}">Danh
-                                sách tài khoản random</a></li>
-                        <li><a href="{{ route('admin.random-accounts.create') }}"
-                                class="{{ request()->routeIs('admin.random-accounts.create') ? 'active' : '' }}">Thêm
-                                tài khoản random</a></li>
-                    </ul>
-                </li>
-
-                <li class="submenu">
-                    <a href="javascript:void(0);"><img src="{{ asset('assets/img/icons/product.svg') }}"
-                            alt="img"><span>Vòng quay may mắn</span><span class="menu-arrow"></span></a>
-                    <ul>
-                        <li><a href="{{ route('admin.lucky-wheels.index') }}"
-                                class="{{ request()->routeIs('admin.lucky-wheels.index') ? 'active' : '' }}">Danh
-                                sách VQMM</a></li>
-                        <li><a href="{{ route('admin.lucky-wheels.create') }}"
-                                class="{{ request()->routeIs('admin.lucky-wheels.create') ? 'active' : '' }}">Thêm
-                                VQMM</a>
-                        </li>
-                        <li><a href="{{ route('admin.lucky-wheels.history') }}"
-                                class="{{ request()->routeIs('admin.lucky-wheels.history') ? 'active' : '' }}">Lịch sử
-                                quay</a></li>
-                    </ul>
-                </li>
-
-                <li class="submenu">
                     <a href="javascript:void(0);"><img src="{{ asset('assets/img/icons/sales1.svg') }}"
                             alt="img"><span>Mã giảm giá</span><span class="menu-arrow"></span></a>
                     <ul>
@@ -149,9 +106,7 @@
                         <li><a href="{{ route('admin.history.accounts') }}"
                                 class="{{ request()->routeIs('admin.history.accounts') ? 'active' : '' }}">Lịch sử mua
                                 tài khoản</a></li>
-                        <li><a href="{{ route('admin.history.random-accounts') }}"
-                                class="{{ request()->routeIs('admin.history.random-accounts') ? 'active' : '' }}">Lịch
-                                sử mua random</a></li>
+                        
                         <li><a href="{{ route('admin.history.services') }}"
                                 class="{{ request()->routeIs('admin.history.services') ? 'active' : '' }}">Lịch sử đặt
                                 dịch vụ</a></li>
