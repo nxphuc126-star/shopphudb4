@@ -65,11 +65,8 @@
     <link rel="stylesheet" href="{{ asset('assets/css/category.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/detail-account.css') }}" />
     <link rel="stylesheet" href="{{ asset('assets/css/service.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/wheel.css') }}" />
-    <!-- Random Accounts CSS -->
-    <link rel="stylesheet" href="{{ asset('assets/css/random-accounts.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/random-account-detail.css') }}" />
-    <link rel="stylesheet" href="{{ asset('assets/css/random-categories.css') }}" />
+    
+    
 
     <!-- Game Accounts CSS -->
     <link rel="stylesheet" href="{{ asset('assets/css/game-accounts.css') }}" />
