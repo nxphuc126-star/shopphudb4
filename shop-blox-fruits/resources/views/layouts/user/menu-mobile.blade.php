@@ -14,13 +14,7 @@
                 <span>Tài khoản</span>
             </a>
         </li>
-        <li class="menu-mobile__item">
-            <a href="{{ route('random.show-all') }}"
-                class="menu-mobile__link {{ request()->routeIs('random*') ? 'active' : '' }}">
-                <i class="fas fa-random"></i>
-                <span>Random</span>
-            </a>
-        </li>
+        
         <li class="menu-mobile__item">
             <a href="{{ route('service.show-all') }}"
                 class="menu-mobile__link {{ request()->routeIs('service*') ? 'active' : '' }}">
@@ -101,11 +95,7 @@
                         <i class="fas fa-cogs"></i> Dịch vụ Game
                     </a>
                 </li>
-                <li>
-                    <a href="{{ route('lucky.show-all') }}" class="mobile-overlay-menu__link">
-                        <i class="fas fa-dharmachakra"></i> Vòng quay may mắn
-                    </a>
-                </li>
+                
             </ul>
         </div>
         @if(Auth::check() && Auth::user()->role === 'admin')
