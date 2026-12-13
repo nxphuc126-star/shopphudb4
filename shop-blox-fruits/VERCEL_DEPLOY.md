@@ -1,35 +1,36 @@
 # Deploy Laravel shop on Vercel
 
-This project is Laravel 10 / PHP 8.1+, so it must run as a PHP web server. The included `Dockerfile.vercel` uses FrankenPHP on PHP 8.3 and builds the Vite assets.
+## Project configuration
+- Repository: nxphuc126-star/shopphudb4
+- Root Directory: shop-blox-fruits
+- Production Branch: main
+- Framework: Container (if the dashboard asks)
+- Vercel detects Dockerfile.vercel in this project root.
 
-## Vercel project settings
+The image uses FrankenPHP with PHP 8.3 and builds Vite assets with Node 22.
 
-- Repository: `nxphuc126-star/shopphudb4`
-- Production branch: `main`
-- Root Directory: `shop-blox-fruits`
-- The `Dockerfile.vercel` file must be in that root directory.
-- Use the Container runtime if Vercel asks for a framework/runtime choice.
+## Required Vercel environment variables
+Set these in Project Settings -> Environment Variables:
+- APP_KEY: generate locally with php artisan key:generate --show; keep it secret.
+- APP_ENV=production
+- APP_DEBUG=false
+- APP_URL=https://YOUR-VERCEL-DOMAIN
+- LOG_CHANNEL=stderr
+- DB_CONNECTION=mysql (or pgsql)
+- DB_HOST, DB_PORT, DB_DATABASE, DB_USERNAME, DB_PASSWORD: credentials for an external managed database.
+- SESSION_DRIVER=database (requires sessions migration) or a shared session service.
+- CACHE_DRIVER=database (requires cache tables) or a shared cache service.
+- FILESYSTEM_DISK=s3 and S3-compatible credentials if product images/uploads must persist.
 
-## Required environment variables
+Never commit a real .env file, passwords, payment secrets, or API tokens.
 
-Set these in Vercel Project Settings -> Environment Variables:
+## Before first deployment
+1. Provision an external MySQL/PostgreSQL database and configure the variables above.
+2. Back up the database, then run php artisan migrate --force once against that database from a trusted local environment.
+3. Configure persistent object storage for uploaded files. The Vercel container filesystem is ephemeral.
+4. Set APP_URL to the deployed domain and redeploy after changing environment variables.
 
-- `APP_KEY`: a Laravel key generated for this deployment (run `php artisan key:generate --show` locally and copy the output).
-- `APP_URL`: the deployed HTTPS domain.
-- `APP_ENV`: `production`
-- `APP_DEBUG`: `false`
-- `LOG_CHANNEL`: `stderr`
-- `DB_CONNECTION`: `mysql` or `pgsql`
-- `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`: credentials for an external managed database.
-- `SESSION_DRIVER`: preferably `database` when the sessions migration exists, otherwise configure a shared session store.
-- `CACHE_DRIVER`: configure a shared cache store for multi-instance production use.
+## Runtime limitations
+Vercel container instances are stateless and can scale horizontally. Local uploads, SQLite files, file sessions, and file cache are not durable. Queue workers and scheduled tasks need separate services. Test login, purchase, admin, and deposit flows in Preview before using production.
 
-Do not commit a real `.env`, database password, payment secret, or API token.
-
-## Important runtime limitations
-
-Vercel container instances are stateless and can scale to multiple instances. Do not rely on local container storage for user uploads, product images, sessions, or other data that must survive deployments/scale-down. Configure an S3-compatible object-storage disk for uploads and use a managed external database/cache.
-
-Run Laravel migrations against the external database as a separate one-off deployment step. Queue workers and scheduled tasks need a separate worker/scheduler service; they do not run continuously inside this HTTP container.
-
-Laravel 10 is end-of-life for security fixes. Plan an upgrade to a supported Laravel version before using this shop for real customer accounts or payments.
+Laravel 10 is end-of-life. Upgrade to a supported Laravel release before using this project with real customer data or payments.
